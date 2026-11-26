@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深蓝 · 本地 AI 聊天</title>
+<meta name="description" content="深蓝是一个自带 API 的本地 AI 聊天 App：自己填接口和 Key，聊天、长期记忆、多角色剧场、写小说、生图与语音朗读全在手机上，数据只存本机。">
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --line:#252a33; --text:#e8eaed;
+    --muted:#9aa3ae; --brand:#3fb98a; --brand-dim:#2c7f61;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:44px 20px 72px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .logo{
+    width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(145deg,#3fb98a,#256f57);
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+  }
+  h1{font-size:30px;margin:0;letter-spacing:.5px}
+  .sub{color:var(--muted);margin:2px 0 30px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+  h2{font-size:17px;margin:0 0 12px;color:var(--brand)}
+  p{margin:10px 0}
+  ul{margin:10px 0;padding-left:22px}
+  li{margin:6px 0}
+  a{color:var(--brand)}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    background:var(--brand);color:#04241a;text-decoration:none;font-weight:700;
+    padding:15px 30px;border-radius:14px;font-size:17px;margin:6px 0;
+  }
+  .btn:hover{background:#4ecb99}
+  .meta{color:var(--muted);font-size:13px;line-height:1.9;margin-top:14px}
+  code{background:#0b0d11;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:8px}
+  .feat{background:#12151b;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .feat b{display:block;margin-bottom:4px}
+  .feat span{color:var(--muted);font-size:13.5px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .shots img{width:100%;border-radius:12px;border:1px solid var(--line)}
+  .warn{border-left:3px solid #d97a45;background:#1b1512;border-radius:10px;padding:14px 16px;color:#f0d6c4;font-size:14px}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px;line-height:2}
+  @media (max-width:520px){ .shots{grid-template-columns:1fr} h1{font-size:25px} .wrap{padding-top:30px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">🐋</div>
+    <div>
+      <h1>深蓝</h1>
+      <div class="sub">自带 API 的本地 AI 聊天 · Android</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <a class="btn" href="shenlan-2.0.0.apk" download>下载 APK（2.0.0）</a>
+    <div class="meta">
+      版本 2.0.0（versionCode 30）· 约 13.8 MB · 需要 Android 8.0 及以上<br>
+      SHA-256：<code>759A0AADF4DABF4D1D40F4832AC575C0BC1525B55E2660FEC1F3122A15DD074D</code><br>
+      下载后可在文件管理里核对校验值；不一致就别装。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>这是什么</h2>
+    <p>深蓝不提供 AI，也不卖模型。它请你填入自己的接口地址、API Key 和模型名，之后聊天直连你选的那家服务 —— 相当于给电视接一根天线，电视台由你选。</p>
+    <p>所有内容都保存在手机本机的 App 目录里，不上传到任何服务器。卸载会连数据一起删除，换机前请自行备份。</p>
+    <div class="grid">
+      <div class="feat"><b>长期记忆</b><span>重要的事记成章节，聊到相关话题自动想起</span></div>
+      <div class="feat"><b>多角色剧场</b><span>几个角色同台，各自有各自的模型和性格</span></div>
+      <div class="feat"><b>写小说</b><span>先出大纲、再逐章写，存进资产随时读</span></div>
+      <div class="feat"><b>图片与语音</b><span>生成角色图、朗读消息（取决于你的接口）</span></div>
+      <div class="feat"><b>导入旧对话</b><span>把 DeepSeek 官方 App 导出的 zip 搬进来接着聊</span></div>
+      <div class="feat"><b>两种上下文</b><span>滑动窗口省钱，或整段全带上记得更多</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>怎么装</h2>
+    <ul>
+      <li>点上面的按钮下载 APK。</li>
+      <li>在手机上打开下载到的文件；系统会提示「未知来源应用」，允许一次即可。</li>
+      <li>安装完打开「深蓝」，点右上角「⋯」→「API 接口」填你自己的接口和 Key。</li>
+      <li>不会填的话：App 里「⋯ → 关于」有从零开始的使用攻略，照着点就行。</li>
+    </ul>
+    <div class="warn">
+      这是测试阶段的直装包，不是应用商店版本：安装时会提示风险，属于正常现象；但它确实不会上传你的数据 —— 接口和 Key 都只在你手机里，聊天请求直接发给你选的服务商。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>长什么样</h2>
+    <div class="shots">
+      <img src="shot-chat.png" alt="聊天列表">
+      <img src="shot-about.png" alt="关于页">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>免责声明</h2>
+    <ul>
+      <li><b>完全免费</b>：本软件由个人开发、免费提供，没有付费版、会员、内购或任何形式的收费。作者不提供收费安装、配置、代充或售后服务。</li>
+      <li><b>唯一官方渠道</b>：只有本页面是官方来源。从二手交易、网盘转存、代装服务、其它网站拿到的安装包，可能已被修改或植入恶意代码 —— 那些包的安全与后果与作者无关，请勿使用。</li>
+      <li><b>关于倒卖与魔改</b>：任何人把本软件改包、改名、捆绑、加壳后分发或收费，均未经作者授权。由此产生的收费、承诺、故障、数据损失、法律纠纷，全部与作者无关；作者不承担退款、赔偿或任何售后责任。</li>
+      <li><b>不要相信冒充者</b>：作者不会向任何人索要钱款、API Key、验证码，也不会要求远程控制你的手机或安装来路不明的软件。遇到这类情况，一律是骗子。</li>
+      <li>AI 生成的内容由第三方大模型产生，不代表开发者的观点或立场。模型会出错，事实、数字、引用请自己核实。</li>
+      <li>你使用本 App 生成和传播的内容由你自己负责，不得用于违法违规或侵犯他人权益的用途。</li>
+      <li>API Key 与调用费用由你自备自付，作者不代收、不返现；第三方服务的可用性、价格与条款以服务方为准。</li>
+      <li><b>数据风险</b>：全部内容只存在本机，没有云端备份 —— 卸载、清除数据、恢复出厂、手机丢失或损坏都会永久丢失，作者无法找回，请自行备份。</li>
+      <li><b>无担保</b>：本软件按「现状」提供，不承诺可用性、准确性、兼容性或持续更新；因使用或无法使用造成的任何直接或间接损失，作者不承担责任。</li>
+      <li>本软件为个人项目，与任何模型厂商（包括 DeepSeek）没有隶属、合作或官方背书关系；相关名称与商标归其各自所有者。</li>
+      <li><b>版权与传播</b>：界面、文案与代码归作者所有。欢迎原样、免费、非商业地转发安装包（请注明来源）；禁止修改后以本软件名义发布，禁止售卖。</li>
+      <li>未成年人请在监护人指导下使用。</li>
+      <li>下载、安装或使用本软件，即表示你已阅读并同意以上条款。</li>
+    </ul>
+    <div class="warn">
+      担心包被人动过？下载后核对 SHA-256 是否与页面顶部一致；不一致就不要装，改用官方页面重新下载。
+    </div>
+  </div>
+
+  <footer>
+    制作者：DeepSeek（AI 助手）与一位不肯将就的使用者<br>`r`n    问题反馈：QQ 2891157191<br>
+    © 2026 深蓝 · 本页面可自由传播，APK 请勿二次修改后重新分发
+  </footer>
+
+</div>
+</body>
+</html>
